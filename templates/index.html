@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GlobalTranslator UI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #0f172a;
+      --glass-bg: rgba(255, 255, 255, 0.05);
+      --glass-border: rgba(255, 255, 255, 0.1);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body, html {
+      height: 100%;
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #0f172a, #1e1b4b, #0f172a);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 3rem;
+      background: var(--glass-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .navbar-brand {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--text-main);
+      text-decoration: none;
+      letter-spacing: 1px;
+    }
+
+    .navbar-text { color: var(--text-muted); font-size: 0.9rem; }
+
+    .content {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem;
+    }
+
+    .form-container {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 3rem;
+      width: 100%;
+      max-width: 650px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .form-container:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 35px 60px -15px rgba(0, 0, 0, 0.6);
+    }
+
+    .form-box { margin-bottom: 1.5rem; }
+
+    .form-label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: var(--text-main);
+      font-size: 1rem;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 1rem;
+      background: rgba(0,0,0,0.2);
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+      resize: vertical;
+    }
+
+    .form-control:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+    }
+
+    .form-text {
+      display: block;
+      margin-top: 0.5rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .btn-container { text-align: center; margin-top: 2.5rem; }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 1rem 3rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 10px 15px -3px rgba(59, 130, 246, 0.4);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      transform: scale(1.05);
+      box-shadow: 0 15px 25px -5px rgba(59, 130, 246, 0.5);
+    }
+
+    .btn-primary:active { transform: scale(0.95); }
+
+    .footer {
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      background: var(--glass-bg);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--glass-border);
+    }
+
+    /* Loading Spinner */
+    .loader {
+      display: none;
+      width: 20px;
+      height: 20px;
+      border: 3px solid rgba(255,255,255,0.3);
+      border-radius: 50%;
+      border-top-color: #fff;
+      animation: spin 1s ease-in-out infinite;
+      margin-left: 10px;
+      vertical-align: middle;
+    }
+    .btn-text { vertical-align: middle; }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <a class="navbar-brand" href="#">✨ GlobalTranslator</a>
+    <div class="navbar-text">Premium Translation Service</div>
+  </nav>
+
+  <div class="content">
+    <div class="form-container">
+      <div class="form-box">
+        <label for="text" class="form-label">Source Text</label>
+        <textarea id="text" class="form-control" rows="6" placeholder="Enter text to translate here..."></textarea>
+      </div>
+      <div class="form-box">
+        <label for="languages" class="form-label">Target Languages</label>
+        <input id="languages" class="form-control" type="text" placeholder="e.g., spanish, french, japanese">
+        <small class="form-text">Comma-separated list of languages.</small>
+      </div>
+      <div class="btn-container">
+        <button class="btn-primary" onclick="translateText()" id="translateBtn">
+          <span class="btn-text">Translate Now</span>
+          <div class="loader" id="loader"></div>
+        </button>
+      </div>
+    </div>
+
+    <div class="form-container" style="margin-top: 2rem;">
+      <h3 style="margin-bottom: 1rem; color: var(--text-main); font-weight: 600;">🔍 Past Translations</h3>
+      <div class="form-box" style="display: flex; gap: 10px; margin-bottom: 0;">
+        <input id="searchInput" class="form-control" type="text" placeholder="Search by Translation ID or source text...">
+        <button class="btn-primary" onclick="searchTranslations()" style="padding: 0.5rem 1.5rem; min-width: 120px;">Search</button>
+      </div>
+      <div id="searchResults" style="margin-top: 1.5rem; display: flex; flex-direction: column; gap: 10px; max-height: 300px; overflow-y: auto; padding-right: 5px;">
+        <!-- Search results will appear here -->
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    &copy; 2026 GlobalTranslator | Built with FastAPI & Gemini ✨
+  </div>
+
+  <script>
+    async function translateText() {
+      const text = document.getElementById('text').value;
+      const languages = document.getElementById('languages').value;
+      const btnBtn = document.getElementById('translateBtn');
+      const loader = document.getElementById('loader');
+      const btnText = document.querySelector('.btn-text');
+
+      if (!text || !languages) {
+        alert('Please fill in both fields.');
+        return;
+      }
+
+      btnBtn.disabled = true;
+      btnBtn.style.opacity = '0.7';
+      btnBtn.style.cursor = 'not-allowed';
+      loader.style.display = 'inline-block';
+      btnText.innerText = 'Processing...';
+
+      const payload = { text: text, languages: languages };
+
+      try {
+        const response = await fetch('/translate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        if (!response.ok) throw new Error(`HTTP error! Status: ${response.status}`);
+
+        const result = await response.json();
+        btnText.innerText = 'Redirecting...';
+        
+        setTimeout(() => {
+          window.location.href = '/translate/' + result.id;
+        }, 800);
+      } catch (error) {
+        console.error('Error:', error);
+        alert('Failed to submit translation request. Check console for details.');
+        btnBtn.disabled = false;
+        btnBtn.style.opacity = '1';
+        btnBtn.style.cursor = 'pointer';
+        loader.style.display = 'none';
+        btnText.innerText = 'Translate Now';
+      }
+    }
+
+    async function searchTranslations() {
+      const q = document.getElementById('searchInput').value;
+      const resultsDiv = document.getElementById('searchResults');
+      resultsDiv.innerHTML = '<p style="color: var(--text-muted); text-align: center;">Searching...</p>';
+
+      if (!q) {
+        resultsDiv.innerHTML = '<p style="color: var(--text-muted); text-align: center;">Please enter a search term.</p>';
+        return;
+      }
+
+      try {
+        const response = await fetch(`/search?query=${encodeURIComponent(q)}`);
+        if (!response.ok) throw new Error('Search failed');
+        
+        const data = await response.json();
+        if (data.results.length === 0) {
+          resultsDiv.innerHTML = '<p style="color: var(--text-muted); text-align: center;">No translations found.</p>';
+          return;
+        }
+
+        resultsDiv.innerHTML = data.results.map(item => `
+          <a href="/translate/${item.id}" style="text-decoration: none;">
+            <div style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); padding: 1rem; border-radius: 12px; transition: background 0.2s;">
+              <div style="color: var(--primary); font-size: 0.85rem; margin-bottom: 5px; font-weight: 600;">#${item.id} • ${item.languages} • ${item.status}</div>
+              <div style="color: var(--text-main); font-size: 1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${item.text}</div>
+            </div>
+          </a>
+        `).join('');
+
+      } catch(e) {
+        console.error(e);
+        resultsDiv.innerHTML = '<p style="color: #ef4444; text-align: center;">Error fetching results.</p>';
+      }
+    }
+  </script>
+</body>
+</html>

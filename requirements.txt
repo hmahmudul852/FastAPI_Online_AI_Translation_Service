@@ -1,0 +1,11 @@
+fastapi==0.95.1
+uvicorn==0.22.0
+sqlalchemy
+asyncpg
+psycopg2-binary
+jinja2==3.1.2
+google-generativeai
+python-dotenv
+pytest
+httpx
+pytest-asyncio
